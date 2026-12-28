@@ -1,5 +1,4 @@
-    const Serie = require('./Serie');
-
+import Serie from './Serie.js';
 class Exercicio {
     #nome;
     #series;

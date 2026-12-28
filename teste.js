@@ -1,35 +1,94 @@
-const Serie = require('./Serie');
-const Exercicio = require('./Exercicio');
 
-// Criando um exercício
+import Serie from './Serie.js';
+import Exercicio from './Exercicio.js';
+import Treino from './Treino.js';
+import GerenciadorTreinos from './GerenciadorTreinos.js';
+
+const gerenciador = new GerenciadorTreinos();
+
+// =================================
+// CRIANDO OS TREINOS
+// =================================
+
+const treinoA = new Treino("Treino A", "Peito e tríceps");
+const treinoB = new Treino("Treino B", "Costas e bíceps");
+
+// =================================
+// CRIANDO OS EXERCÍCIOS
+// =================================
+
 const supino = new Exercicio("Supino reto");
+const crucifixo = new Exercicio("Crucifixo");
+const puxada = new Exercicio("Puxada frontal");
 
-// Criando três séries
-const serie1 = new Serie(30, 12);
-const serie2 = new Serie(35, 10);
-const serie3 = new Serie(40, 8);
+// =================================
+// CRIANDO AS SÉRIES
+// =================================
 
-// Testando a adição
-console.log("=== ADICIONANDO SÉRIES ===");
+supino.adicionarSerie(new Serie(30, 12));
+supino.adicionarSerie(new Serie(35, 10));
 
-supino.adicionarSerie(serie1);
-supino.adicionarSerie(serie2);
-supino.adicionarSerie(serie3);
+crucifixo.adicionarSerie(new Serie(10, 12));
+crucifixo.adicionarSerie(new Serie(12, 10));
 
-supino.listarSeries();
+puxada.adicionarSerie(new Serie(40, 12));
+puxada.adicionarSerie(new Serie(45, 10));
 
-// Testando a remoção
-console.log("\n=== REMOVENDO SÉRIE 2 ===");
+// =================================
+// ADICIONANDO EXERCÍCIOS AOS TREINOS
+// =================================
 
-supino.removerSerie(serie2);
+treinoA.adicionarExercicio(supino);
+treinoA.adicionarExercicio(crucifixo);
 
-supino.listarSeries();
+treinoB.adicionarExercicio(puxada);
 
-// Testando a validação
-console.log("\n=== TESTANDO VALIDAÇÃO ===");
+// =================================
+// ADICIONANDO TREINOS AO GERENCIADOR
+// =================================
 
-try {
-    supino.adicionarSerie("Teste");
-} catch (erro) {
-    console.log("Erro capturado:", erro.message);
+gerenciador.adicionarTreino(treinoA);
+gerenciador.adicionarTreino(treinoB);
+
+// =================================
+// TESTE 1 - LISTAR TREINOS
+// =================================
+
+console.log("\n========== TODOS OS TREINOS ==========");
+gerenciador.listarTreinos();
+
+// =================================
+// TESTE 2 - BUSCAR TREINO
+// =================================
+
+console.log("\n========== BUSCANDO TREINO A ==========");
+
+const resultado = gerenciador.buscarTreino("Treino A");
+
+if (resultado !== null) {
+    resultado.listarTreino();
+} else {
+    console.log("Treino não encontrado");
+}
+
+// =================================
+// TESTE 3 - REMOVER TREINO
+// =================================
+
+console.log("\n========== REMOVENDO TREINO B ==========");
+
+gerenciador.removerTreino(treinoB);
+
+gerenciador.listarTreinos();
+
+// =================================
+// TESTE 4 - BUSCAR TREINO INEXISTENTE
+// =================================
+
+console.log("\n========== BUSCANDO TREINO C ==========");
+
+const inexistente = gerenciador.buscarTreino("Treino C");
+
+if (inexistente === null) {
+    console.log("Treino não encontrado. Teste aprovado!");
 }
