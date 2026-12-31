@@ -39,4 +39,4 @@ class Exercicio {
     }
 }
 }
-    module.exports = Exercicio;
+export default Exercicio;

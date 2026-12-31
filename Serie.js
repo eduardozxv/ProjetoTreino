@@ -25,4 +25,4 @@ class Serie {
         this.#repeticoes = repeticoes;
     }
 }
- module.exports = Serie;
+export default Serie;

@@ -48,4 +48,4 @@ class Treino {
     this.listarExercicios();
     }
 }
-    module.exports = Treino;
+export default Treino;

@@ -37,4 +37,4 @@ class GerenciadorTreinos{
         }
     }
 }
-module.exports = GerenciadorTreinos;
+export default GerenciadorTreinos;
